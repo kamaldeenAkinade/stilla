@@ -1,0 +1,37 @@
+/* Stilla design tokens */
+:root {
+  /* Brand colors */
+  --color-mist: #DEE3E5;
+  --color-stone: #B7C0C3;
+  --color-basalt: #2B3437;
+  --color-steam: #F4F6F6;
+  --color-ember: #C2502E;
+
+  /* Temperature wash colors */
+  --color-temp-hot: #C9603A;
+  --color-temp-cold: #9FC4CE;
+  --color-temp-warm: #D8B98A;
+  --color-temp-still: #46555A;
+
+  /* Typography */
+  --font-display: var(--font-outfit, 'Outfit', sans-serif);
+  --font-body: var(--font-lora, 'Lora', serif);
+
+  /* Spacing scale */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 2rem;
+  --space-lg: 4rem;
+  --space-xl: 8rem;
+
+  /* Easing */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out-sine: cubic-bezier(0.37, 0, 0.63, 1);
+
+  /* Breathing ring */
+  --breath-duration: 10s;
+
+  /* Letter spacing for display */
+  --tracking-display: 0.2em;
+}
