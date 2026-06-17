@@ -15,29 +15,30 @@
   --font-body: var(--font-body);
 }
 
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
 
-html {
-  scroll-behavior: auto; /* lenis handles this */
-}
+  html {
+    scroll-behavior: auto; /* lenis handles this */
+  }
 
-body {
-  background-color: var(--color-basalt);
-  color: var(--color-mist);
-  font-family: var(--font-body);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
-}
+  body {
+    background-color: var(--color-basalt);
+    color: var(--color-mist);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
 
-/* Focus ring */
-:focus-visible {
-  outline: 2px solid var(--color-ember);
-  outline-offset: 3px;
+  :focus-visible {
+    outline: 2px solid var(--color-ember);
+    outline-offset: 3px;
+  }
 }
 
 /* Reduced motion: disable all animations */

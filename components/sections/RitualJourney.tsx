@@ -103,7 +103,7 @@ export default function RitualJourney() {
         {activeIndex === 0 && <Steam className="absolute inset-0" opacity={0.25} />}
 
         {/* Stage content */}
-        <div className="absolute inset-0 flex flex-col justify-center px-10 md:px-20 max-w-xl">
+        <div className="absolute inset-0 flex flex-col justify-center" style={{ paddingLeft: "clamp(1.5rem, 6vw, 5rem)", paddingRight: "clamp(4rem, 18vw, 8rem)", maxWidth: "42rem" }}>
           {/* Temperature number */}
           {stage.celsius > 0 && (
             <p
@@ -146,7 +146,7 @@ export default function RitualJourney() {
 
         {/* Vertical progress rail */}
         <div
-          className="absolute right-8 top-1/2 -translate-y-1/2 flex flex-col items-center gap-4"
+          className="absolute right-3 md:right-8 top-1/2 -translate-y-1/2 flex flex-col items-center gap-3 md:gap-4"
           aria-label={`Stage ${activeIndex + 1} of ${stages.length}`}
         >
           {stages.map((s, i) => (
