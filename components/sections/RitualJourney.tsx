@@ -33,7 +33,7 @@ export default function RitualJourney() {
       start: "top top",
       end: `+=${window.innerHeight * (stages.length + 0.5)}`,
       pin: sticky,
-      scrub: 0.8,
+      scrub: 0.5,
       onUpdate: (self) => {
         const p = self.progress;
         setScrollProgress(p);
@@ -68,7 +68,7 @@ export default function RitualJourney() {
         {stages.map((s, i) => (
           <div
             key={s.id}
-            className="absolute inset-0 transition-opacity duration-700"
+            className="absolute inset-0 transition-opacity duration-[400ms]"
             style={{
               opacity: i === activeIndex ? 1 : 0,
               background: s.imagePlaceholder,
@@ -102,20 +102,24 @@ export default function RitualJourney() {
         {/* Steam overlay on sauna stage */}
         {activeIndex === 0 && <Steam className="absolute inset-0" opacity={0.25} />}
 
-        {/* Stage content */}
-        <div className="absolute inset-0 flex flex-col justify-center" style={{ paddingLeft: "clamp(1.5rem, 6vw, 5rem)", paddingRight: "clamp(4rem, 18vw, 8rem)", maxWidth: "42rem" }}>
-          {/* Temperature number */}
-          {stage.celsius > 0 && (
-            <p
-              className="text-[clamp(4rem,12vw,9rem)] leading-none font-thin tracking-[-0.02em] text-white/20"
-              style={{ fontFamily: "var(--font-display)" }}
-              aria-hidden
-            >
-              {stage.celsius}°
-            </p>
-          )}
+        {/* Temperature number — floats independently above text, never overlaps */}
+        {stage.celsius > 0 && (
+          <p
+            className="absolute text-[clamp(5rem,18vw,11rem)] leading-none font-thin tracking-[-0.02em] text-white/15 pointer-events-none select-none"
+            style={{
+              fontFamily: "var(--font-display)",
+              top: "clamp(4rem, 12vh, 7rem)",
+              left: "clamp(1.5rem, 6vw, 5rem)",
+            }}
+            aria-hidden
+          >
+            {stage.celsius}°
+          </p>
+        )}
 
-          <div className="relative -mt-4">
+        {/* Stage content — sits in lower half, never touches the number */}
+        <div className="absolute inset-0 flex flex-col justify-end pb-[18vh]" style={{ paddingLeft: "clamp(1.5rem, 6vw, 5rem)", paddingRight: "clamp(4rem, 18vw, 8rem)", maxWidth: "42rem" }}>
+          <div>
             <p
               className="text-xs tracking-[0.3em] uppercase mb-3"
               style={{ fontFamily: "var(--font-display)", color: stage.accent }}
