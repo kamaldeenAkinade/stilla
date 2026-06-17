@@ -17,7 +17,7 @@ export default function Closing() {
       {/* Dark steam background */}
       <div className="absolute inset-0">
         <Image
-          src="/images/closing-steam.jpg"
+          src="/images/closing-steam.png"
           alt=""
           fill
           className="object-cover opacity-60"

@@ -16,7 +16,7 @@ export default function Hero() {
       {/* Background image */}
       <div className="absolute inset-0">
         <Image
-          src="/images/hero-steam-bg.jpg"
+          src="/images/hero-steam-bg.png"
           alt=""
           fill
           priority
@@ -34,7 +34,7 @@ export default function Hero() {
       <Steam className="absolute inset-0" opacity={0.22} />
 
       {/* Content */}
-      <div className="relative z-10 flex flex-col items-center gap-10 px-6 text-center">
+      <div className="relative z-10 flex flex-col items-center gap-10 px-6 text-center pt-20 md:pt-0">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
